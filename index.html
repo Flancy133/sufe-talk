@@ -1598,6 +1598,134 @@ blockquote cite{font-size:15px}
  .c56limit b{display:block;text-align:left;margin:0 0 5px}
 }
 
+/* 第七章，整页呈现。 */
+#slides .page.c7 h2{font:800 49px/1.31 var(--song);letter-spacing:.012em;margin-top:20px}
+#slides .page.c7.active{animation:none}
+.c7:not(.c7summary){cursor:pointer}
+.c7 p,.c7 td{line-break:strict;text-wrap:pretty}
+.c7 p{font:30px/1.65 var(--song);letter-spacing:.015em}
+.c7facts,.c7pairs,.c7list{display:grid;grid-template-rows:repeat(3,1fr);flex:1;min-height:0;padding:16px 0 0}
+.c7fact,.c7item,.c7pair{display:grid;align-items:center;gap:28px}
+.c7fact{grid-template-columns:94px 185px 1fr}
+.c7fact svg{width:85px;height:auto}
+.c7fact h3,.c7pair h3{font:750 34px/1.4 var(--song);letter-spacing:.04em;color:var(--red)}
+.c7fact+.c7fact,.c7item+.c7item,.c7pair+.c7pair{border-top:1px dashed #26395450}
+.c7illustrated{display:grid;grid-template-columns:1fr 360px;gap:52px;flex:1;min-height:0}
+.c7item{grid-template-columns:62px 1fr;gap:22px}
+.c7num{font:italic 39px/1.2 Georgia,var(--song);color:var(--red);letter-spacing:.015em}
+.c7sketch{align-self:center}
+.c7sketch svg,.c7art svg{width:100%;height:auto}
+.c7changes p{font-size:27.5px}
+.c7pair{grid-template-columns:188px 70px 1fr;gap:25px}
+.c7pair .arrow{width:60px;height:auto;margin:0}
+.c7theory p{font-size:29px}
+.c7practice .c7list{grid-template-rows:repeat(4,1fr);padding:24px 0 7px}
+.c7practice .c7item{grid-template-columns:70px 1fr}
+.c7practice p{font-size:29px}
+.c7tabwrap{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:18px}
+.c7table{width:100%;height:100%;text-align:left;border-spacing:0;border-collapse:collapse;table-layout:fixed;line-height:1.53;letter-spacing:.01em}
+.c7table th,.c7table td{padding:8px 40px 8px 0;text-align:left;vertical-align:middle;font:26px/1.53 var(--song)}
+.c7table th:last-child,.c7table td:last-child{padding-right:0}
+.c7table thead th{font:700 27px/1.45 var(--song);letter-spacing:.036em;color:var(--red);border-bottom:1.4px solid var(--red);padding-bottom:12px}
+.c7table thead i{font:normal 22px/1 Georgia,var(--song);margin-left:4px}
+.c7table tbody tr+tr{border-top:1px dashed #26395460}
+.c7limits .c7table th:first-child{width:50%}
+.c7limits .c7table th:last-child,.c7limits .c7table td:last-child{padding-left:23px}
+.c7limits .c7table td:last-child{color:var(--sec)}
+#slides .page.c7end h2{font-size:49px;line-height:1.5;letter-spacing:.005em;width:17.35em;margin-top:114px}
+#slides .page.c7end h2:after{width:195px;height:16px;margin-top:13px}
+.c7art{position:absolute;width:370px;right:83px;top:213px}
+.c7closing{margin-top:51px;max-width:870px}
+.c7closing p{font-size:31px;line-height:1.73}
+.c7closing p+p{margin-top:18px}
+.c7matrix thead th:nth-child(1){width:22%}
+.c7matrix thead th:nth-child(2){width:31%}
+.c7matrix thead th:not(:last-child):after{content:"⟶";font:29px/1.2 Georgia;float:right;color:var(--red);margin-right:7px}
+.c7matrix :is(td,th){padding-right:34px;font-size:25px}
+.c7matrix td:nth-child(2){color:var(--sec)}
+.c7matrix .jumpRQ{padding:0;text-align:left;color:var(--navy);font:700 25px/1.35 var(--song)}
+.c7matrix .jumpRQ b{display:block;font:700 22px/1.3 Georgia,var(--song);color:var(--red);padding-bottom:4px}
+.c7matrix .jumpRQ:hover{color:var(--red)}
+.c7summary .c7tabwrap{padding-top:11px}
+.c7summary p.c7last{border-top:1.5px solid var(--red);padding-top:20px;font:700 28px/1.5 var(--song);letter-spacing:.012em}
+@media screen and (max-aspect-ratio:6/5){
+ #slides .page.c7 h2,#slides .page.c7end h2{width:auto;font-size:clamp(25px,5.6vw,39px);line-height:1.45;letter-spacing:.01em;margin:20px 0 2px;text-wrap:balance}
+ .c7br{display:none}
+ .c7facts,.c7pairs,.c7list,.c7practice .c7list{display:flex;flex-direction:column;flex:auto;padding:6px 0 0}
+ .c7fact,.c7pair,.c7item,.c7practice .c7item{grid-template-columns:38px 1fr;gap:7px 10px;padding:17px 0;align-items:center}
+ .c7item,.c7practice .c7item{align-items:start}
+ .c7fact svg{width:37px}
+ .c7fact h3,.c7pair h3{font-size:21px}
+ .c7pair{display:block}
+ .c7pair h3{margin-bottom:8px}
+ .c7pair .arrow,.c7sketch{display:none}
+ .c7illustrated{display:block}
+ .c7fact p{grid-column:1 / -1}
+ .c7 .c7item p,.c7 .c7pair p,.c7 .c7fact p,.c7closing p,.c7summary p.c7last{font-size:clamp(18px,3.3vw,24px);line-height:1.62}
+ .c7num{font-size:23px}
+ .c7art{position:static;width:min(65%,260px);margin:30px auto 0}
+ .c7closing{margin-top:23px}
+ .c7tabwrap,.c7table,.c7table tbody,.c7table tr,.c7table tbody th,.c7table tbody td{display:block;height:auto;min-height:0}
+ .c7table thead{display:none}
+ .c7 .c7table tbody th,.c7 .c7table tbody td,.c7 .c7table tbody td:last-child{padding:0;font-size:18px;line-height:1.65}
+ .c7table td:before{content:attr(data-label);display:inline-block;font-size:.9em;color:var(--red);font-weight:bold;margin-right:10px}
+ .c7table tbody td+td{margin-top:6px}
+ .c7table tr{padding:14px 0}
+ .c7matrix .jumpRQ,.c7matrix .jumpRQ b{display:inline-block;font-size:21px;margin-right:12px}
+ .c7matrix .jumpRQ{margin-bottom:8px}
+}
+/* 三个变化与研究贡献 */
+#slides .page:is(.c7shift,.c7contribution) h2{font-size:47px}
+.c7reading{display:grid;grid-template-columns:1fr 313px;gap:54px;align-items:center;flex:1;min-height:0;padding-top:22px}
+.c7reading p{font-size:28px;line-height:1.64;letter-spacing:.01em}
+.c7reading p+p{margin-top:24px}
+.c7reading p:first-child{font-weight:650}
+.c7reading .c7sketch{transform:rotate(1deg)}
+.c7reason{display:grid;grid-auto-rows:1fr;flex:1;min-height:0;padding:16px 0 24px}
+.c7reason>div{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.c7reason h3{color:var(--red);font-size:32px}
+.c7reason>div+div{border-top:1px dashed #26395460}
+.c7reason p,.c7 p.c7lead{font-size:30px;line-height:1.6}
+.c7 p.c7take{font:700 29px/1.52 var(--song);border-top:1.45px solid var(--red);padding:23px 0 3px;letter-spacing:.01em}
+.c7 p.c7lead{margin-top:38px;font-weight:650}
+.c7three .c7reason{padding:16px 0 18px}
+.c7three .c7reason p{font-size:29px}
+.c7evidence th:first-child{width:39%}
+.c7evidence th .arrow{float:right;width:57px;height:32px;margin:3px 8px 0 0}
+.c7evidence td:first-child{color:var(--sec)}
+.c7evidence td{padding:8px 48px 8px 0;font-size:26px;line-height:1.52}
+.c7contribution .c7tabwrap,.c7advice .c7tabwrap{padding-top:14px}
+.c7contribution .c7evidence td{font-size:25px;line-height:1.49;letter-spacing:.003em}
+.c7contribution .c7evidence th:first-child{width:38%}
+.c7contribution .c7evidence td:first-child{padding-right:40px}
+#slides .page.c7end h2{font-size:44px;line-height:1.38;letter-spacing:.007em;width:auto;margin-top:25px}
+.c7end .c7closing{margin-top:94px;max-width:872px}
+.c7end .c7closing p{font-size:33px;line-height:1.84}
+.c7end .c7closing p+p{margin-top:30px}
+.c7end .c7art{top:264px;width:342px}
+@media screen and (max-aspect-ratio:6/5){
+ #slides .page:is(.c7shift,.c7contribution,.c7end) h2{font-size:clamp(25px,5.6vw,39px);line-height:1.45;margin-top:20px}
+ .c7reading,.c7reason,.c7reason>div{display:block}
+ .c7 .c7reading p,.c7 .c7reason p,.c7 p.c7lead,.c7 p.c7take,.c7end .c7closing p{font-size:clamp(18px,3.3vw,24px);line-height:1.65}
+ .c7reason>div{padding:17px 0}
+ .c7reason h3{font-size:21px;margin-bottom:7px}
+ .c7 p.c7lead,.c7end .c7closing{margin-top:24px}
+ .c7reason,.c7three .c7reason{padding:5px 0}
+ .c7end .c7art{width:min(65%,260px)}
+ .c7 .c7evidence td:first-child{padding-right:0}
+}
+@media (min-aspect-ratio:6/5), print{
+ .c7reading{grid-template-columns:1fr 303px;gap:46px}
+ .c7reading p+p{margin-top:28px}
+ .c7contribution .c7evidence th:first-child{width:40%}
+ .c7contribution .c7evidence td{letter-spacing:0;line-height:1.46}
+ .c7contribution .c7evidence td:first-child{padding-right:32px;text-wrap:balance}
+ .c7contribution .c7evidence td:last-child{text-wrap:balance}
+ .c7contribution .c7evidence strong{font-weight:700}
+ .c7advice .c7evidence th:first-child{width:35.5%}
+ .c7two .c7reason p{font-size:29px}
+}
+
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -2844,58 +2972,108 @@ bookend(6,six);
 
 }
 addChapter(7);
-add(7,'第一节　主要研究结论','一次报道中的三个决定如何相互影响？','75–76、79',
-trip([['data','委托哪些判断','记者先限定生成式AI能看的材料与取舍标准。生成式AI先行推荐某些指标，也会影响记者接下来能看见什么。','第四章　知识生产的参与边界'],
-['talk','采用哪种解释','生成稿里的推测可以带来新采访。信源的回答，既检验原有说法，也能成为下一轮写作的材料。','第五章　知识的形成与证成'],
-['check','怎样回答质疑','要说明结论依据，记者需保留原始材料并接受编辑质疑。对责任的预期，会让记者把取数等工作留给自己。','第六章　知识权威的实践基础']],
-'查证的结果和承担责任的预期，又会改变下一次分工。三项决定在同一篇报道中彼此影响。'),
-'最后我把三个发现放回一次采写过程。第一步，分工决定记者能接触到哪些材料。第二步，记者依据这些材料查证，调查又可能取得新证据。第三步，谁要对这句话负责，会改变取证的安排。比如 A13 在生成稿里看到陌生引语，下一次就把起草材料限于当次录音。A18 则在动笔前自己取得数据。三章之间的联系，恰恰可以从这样的调整里看到。',[],'','第七章第一节及第三节。A03、A13、A18 为不同参与者的例子。');
-add(7,'第二节　新闻知识生产的变化','哪些工作变得容易，哪些判断仍然困难？','76–79',
-three([['pen','常规写作更容易，专业要求可能提高','A01 很快能写出一篇行业综述，编辑部仍期待记者从大会带回独家消息或新的观察角度。'],
-['graph','解释更快出现，证成仍需独立调查','一轮对话就可能解释业绩变化。要区分企业提价、份额转移和全行业增长，仍需找可比资料、追问不同当事人。'],
-['people','保留判断权，还要有条件行使它','A07 经编辑提醒才想到查阅同期海外报道。获取不同材料、听到异议、留有时间求证，都有助于形成独立判断。']],
-'部分受访者感到常规稿件更容易完成，独立取材和检验解释的要求反而更加突出。'),
-'这一节讨论变化。常规稿件起草得越来越快，在一些受访者所在的编辑部，完成常规稿只算履行日常职责。更受重视的是带回什么此前没有的信息，能不能解释它的重要性。我们也看到独立判断可以通过合作实现，编辑提出另一种比较办法，记者便多了一条检验自己看法的路。访谈能揭示这些经验如何发生，无法估计其在整个行业中的普遍程度。',[],'','第七章第二节。A01（06:02、19:03、19:35），A07（上 20:57、上 22:21）。');
-add(7,'第三节　理论贡献','三项发现如何推进既有讨论？','79–80',
-box(tbl(['文献关注的问题','本文进一步考察','从访谈中看到的变化'],[
-['任务控制与输入材料'+cite('Ashuri 等（2026）'),'一次协作的结果会怎样改变下一次委托？','查证时发现引语出处存疑，记者随即收紧起草时的取材范围。分工也受到查证结果影响。'],
-['知识主张与可验证性'+cite('Ekström 等（2021）<br>Dierickx 等（2026）'),'解释在采访提纲和公开报道中，需要怎样的依据？','没有写进报道的推测也能引出新调查。即使事实逐条核准，连接事实的推论仍需证成。'],
-['职业边界与专业规范'+cite('徐敬宏等（2025）'),'记者保留最终判断权，靠什么行使这项权利？','需要独立取材、提出替代解释的能力，也需要编辑部提供时间、资料和提出异议的机会。']
-],'study theory'))+end('从分工安排、证成过程到角色认知，本文把记者对专业权威的主张与具体采编实践联系起来。'),
-'请看论文第 79 到 80 页，这里对应第二章留下的三处问题。关于分工，已有研究辨认了任务控制和输入材料的差异，我进一步追踪一次查证如何改变下一次委托。关于证成，我区分线索与结论两种用法，同时看到事实与推论需要分别核查。关于专业权威，我把记者关于责任的表述同具体改稿经历放在一起，讨论他们实际履责需要什么条件。',[11,26,22,9],'','第七章第三节“理论贡献”。');
-add(7,'第三节　实践启示','编辑部如何为独立判断留下空间？','80–81',
-box('<div class="pathlist">'+[
-['工作量评价','记录独立采访和核实线索的投入。经过调查、有依据地放弃选题，也是一项专业判断。'],
-['发稿审核','先找出标题和导语中最关键的判断，再看原始材料究竟能否支持这项推论。'],
-['新人培养','先让新人独立选择财报指标并说明理由，再与生成式AI的方案比较，讨论双方遗漏了什么。'],
-['跑线与跟进','为记者留出持续接触信源、跟进下期披露的时间，回看先前报道中的解释是否成立。']
-].map((a,i)=>'<div><b>'+cn[i+1]+'</b><h3>'+a[0]+'</h3><p>'+a[1]+'</p></div>').join('')+'</div>')+
-end('把起草环节节省下来的时间用于调查、比较和复核，记者才有机会发现已有解释遗漏的事实。'),
-'第 80 到 81 页提出四项实践建议。以审核为例，如果标题写着需求回暖，编辑除了核对营收数字，还可以追问记者有没有比较销量、价格和其他企业的情况。对年轻记者，先独立选出指标再比较生成式AI的回答，能保留练习判断的机会。这些是从访谈发现提出的建议，效果仍有待在编辑部实践中检验。');
-add(7,'第四节　研究局限与未来展望','这些访谈能回答什么，哪些问题仍待检验？','81–83',
-box(tbl(['研究边界','本研究可以说明','后续可以怎样检验'],[
-['回顾性叙述','记者如何回忆一次分工和取舍。仅凭回忆，很难完整还原每轮对话和每一次改稿。','经同意后对照脱敏的人机对话、采访提纲与稿件版本，追踪一个判断何时出现、为何改变。'],
-['样本与观察期','特定岗位与报道任务中的差异。短期访谈与转介招募限制了行业推断，也难分离技术与考核的影响。','连续跟踪两个财报期，比较岗位与年资相近、技术使用习惯不同的记者如何分配时间。'],
-['生产者视角','记者怎样理解责任和专业资格。读者是否认可、刊后由谁实际回应，仍需其他证据。','追踪稿件刊发后的质疑和更正，比较阅读原报道与生成式AI提供的摘要时的来源辨认和信任判断。']
-],'study'))+end('本文解释受访者如何理解和实践专业判断。行业普遍程度、实际追责与公众信任仍是开放问题。'),
-'这项研究有三重边界。访谈能把成稿里看不到的取舍带出来，却不能完整还原操作记录。样本和时间也限定了我能谈到的范围。尤其是关于权威，生产者认为自己值得信赖，和公众确实信赖他，是两件需要不同证据的事。未来可以从一篇受到质疑的稿件开始，追踪编辑部怎样回应，也考察读者经过生成式AI提供的摘要之后还能否辨认原来的报道者。',[18]);
-add(7,'回到绪论　财报示例','几家企业营收增长，能写成行业回暖吗？','83',
-illustrated('verify',example('假如调查仍不能排除市场份额转移',[
-['已经查明','几家企业的营收增长，增长集中在少数公司。'],
-['尚待证实','增长究竟来自售价变化、市场份额转移，还是全行业需求增加？'],
-['可以告诉读者','哪些企业的经营状况发生了变化，以及为什么这些变化还不足以证明行业回暖。']
-],'把结论限定在证据允许的范围内，也是在增进读者的认识。'),
-'记者的专业价值体现在发现原有解释遗漏的事实，说清这些事实意味着什么，并为最终判断负责。'),
-'请老师翻到第 83 页，回到开头那几份财报。假如新增的证据告诉我们，增长集中在少数公司，仍不能排除市场份额转移，记者能不能给出一篇有价值的报道？我的回答是可以。说明增长具体发生在哪里，为什么它还不能说明全行业回暖，本身就帮助读者更准确地认识了经济现实。最后我用一张图把三个问题和文献缺口对应起来。',[],'','绪论第 1 页和全文结尾第 83 页。此处为论文的分析示例。');
-const matrixRows=[
-['人机分工','怎样划定生成式AI的参与范围？','知道生成式AI承担哪项任务，仍难辨明它参与了哪些专业判断。','记者限定材料、取舍标准与介入时点，再按查证结果调整分工。生成式AI写得多，未必对判断影响大。'],
-['意义协商','怎样形成并证成一种解释？','核准生成内容中的事实，仍难解释记者凭什么接受某种归因。','有调查价值的推测可进入提纲。公开归因还须比较其他解释、检验联系，并依据证据限定措辞。'],
-['角色认知','记者如何理解人机角色与责任？','记者认领最终责任，仍需说明其知识权威有何实践基础。','记者即使采用生成式AI的建议，仍能通过独立采访改变调查方向。说明依据、接受质疑和修正判断支撑其专业权威。']
-];
-add(7,'全文总结　研究问题与文献回应','三个研究问题如何回应文献缺口？','24、75–76、79–80',
-box(tbl(['研究问题（RQ）','文献缺口（Gap）','研究发现'],matrixRows.map(([name,q,g,a],i)=>['<button class="jumpRQ" data-first="'+(i+4)+'" title="回看第'+cn[i+4]+'章"><b>RQ'+(i+1)+'</b>　'+name+'</button><span>'+q+'</span>',g,a]),'matrix'))+
-end('生成式AI让解释更快成形。财经记者要独立取证，说明哪些结论能够成立，并为发表的判断负责。'),
-'请各位老师把第 24 页和第 75 到 76 页对照起来看。第一行，从任务名称走到判断分配，看到记者怎样反复划界。第二行，从单项事实准确走到推论成立，看到一条线索和一个公开结论需要不同的依据。第三行，从承诺负责走到能够履责，看到独立取材和编辑部质疑如何支撑记者对专业权威的理解。这三行共同回答了新闻知识怎样生产、何以成立，以及在记者看来，谁能为它的可信性负责。我的汇报到这里，谢谢各位老师，恳请批评指正。',[11,26,22,9],'closing','各行概括研究问题。原文见第 24 页。三章小结依次见第 46、59、74 页。理论讨论见第 79–80 页。','保留此图进入问答。点击任一 RQ 可回看对应章，按 End 键可回到此图。');
+{
+ const opening=slides[slides.length-1];
+ opening.speech='人机分工、知识证成和知识权威贯穿同一次采写。人机分工影响记者接触到的材料，查证结果决定报道结论的范围，而对报道负责的要求，又会影响记者安排分工和独立取证的方式。';
+ opening.source='论文第七章《结论与讨论》，第 75–83 页。';
+ const flat=t=>t.split('|').join('');
+ const lines=t=>t.split('|').join('<br class="c7br">');
+ const speech=parts=>parts.map(flat).join('\n\n');
+ const entry=(nav,title,loc,kind,body,parts,source,refs=[])=>add(7,nav,title,loc,body,speech(parts),refs,'c7 '+kind,source);
+ const findings=[
+  ['pen','人机分工','记者限定 AI 可用的材料，规定信息取舍的标准，|安排 AI 介入的时点，并根据查证结果调整分工。'],
+  ['doc','知识证成','记者在人机对话中形成初步解释，再通过采访和核实，|把报道结论限定在证据能够支持的范围内。'],
+  ['people','知识权威','在受访记者看来，知识权威既来自独立调查，|也来自有据可查、经得起采编团队检验的专业判断。']
+ ];
+ entry('第一节　主要研究结论','AI 可以参与专业判断，记者仍须为报道结论负责','75–76','c7findings',
+  '<div class="c7facts">'+findings.map(([icon,name,body])=>'<div class="c7fact">'+roundIcon(icon)+'<h3>'+name+'</h3><p>'+lines(body)+'</p></div>').join('')+'</div>',
+  findings.map(r=>r[2]),'第七章第一节。人机分工见第 75 页，解释形成与知识证成、专业价值与新闻知识权威见第 76 页。');
+
+ const section2='第二节　生成式人工智能介入下财经新闻知识生产的变化';
+ const section3='第三节　理论贡献与实践启示';
+ const change1=[
+  '生成式人工智能降低了部分常规财经新闻的生产门槛，|但部分受访记者感受到的专业要求反而有所提高。',
+  '整理公开信息和起草文字变得更容易了。|在评价自身的专业贡献时，这些记者更看重独立获取信息、|发现新闻价值和检验经济解释的能力。',
+  '模型同时给出数字和解释时，记者还要辨明|哪些联系有原始材料支持，哪些来自模型的推断。'
+ ];
+ entry(section2+'　·　变化一','常规新闻生产门槛降低，独立调查的专业价值更加突出','76–77','c7shift c7one',
+  '<div class="c7reading"><div>'+change1.map(t=>'<p>'+lines(t)+'</p>').join('')+'</div><div class="c7sketch" aria-hidden="true">'+figs.chat()+'</div></div>',
+  change1,'第七章第二节第一目，常规新闻生产门槛的降低与专业要求的提高。专业要求提高是部分受访记者的感受，尚不能推及整个行业。');
+
+ const change2=[
+  '在 Strauß（2019）对财经新闻自动化的研究中，受访记者设想|把常规改写交给技术，自己集中精力解释数字、联系事实。',
+  '本研究发现，生成式 AI 也能提出经济解释。调查还没有充分展开，|这些解释就可能影响记者理解材料和搜集证据的方向。',
+  '即使各项事实准确无误，记者仍需通过独立调查，检验事实之间的联系是否成立。'
+ ];
+ const contextRows=[['早期研究',change2[0]],['本研究',change2[1]]];
+ const labelled=rows=>'<div class="c7reason">'+rows.map(([h,t])=>'<div><h3>'+h+'</h3><p>'+lines(t)+'</p></div>').join('')+'</div>';
+ const takeaway=t=>'<p class="c7take">'+lines(t)+'</p>';
+ entry(section2+'　·　变化二','经济解释可以先于充分调查出现，并影响后续查证方向','77–78','c7shift c7two',
+  labelled(contextRows)+takeaway(change2[2]), change2,
+  '第七章第二节第二目，经济解释的便捷生成与知识证成的必要性。早期财经新闻自动化研究见 Strauß（2019），第 286 页。',[44]);
+
+ const lead3='即使记者亲自定稿，也可能一直在 AI 给出的选项中取舍。';
+ const levels=[
+  ['判断权','记者有权决定是否采纳 AI 的建议。'],
+  ['判断能力','记者凭借行业知识发现疑点、辨认遗漏，并提出其他解释。'],
+  ['判断条件','记者需要独立的信源、调查时间、不同的证据和听取异议的机会。']
+ ];
+ const end3='编辑和同行提出的异议能帮助记者跳出原有思路，独立判断也能在合作中实现。';
+ entry(section2+'　·　变化三','专业自主性的实现依赖判断权、判断能力与判断条件','78–79','c7shift c7three',
+  '<p class="c7lead">'+lead3+'</p>'+labelled(levels)+takeaway(end3),[lead3,...levels.map(r=>r[1]),end3],
+  '第七章第二节第三目，专业判断权的保留与独立判断条件的维系。');
+
+ const cell=(t,i)=>{const v=lines(t);if(i===1&&t.startsWith('本文'))return v.replace(/^([^。]+。)/,'<strong>$1</strong>');return v};
+ const paired=(heads,rows)=>'<div class="c7tabwrap"><table class="c7table c7evidence"><thead><tr><th scope="col">'+heads[0]+arrow()+'</th><th scope="col">'+heads[1]+'</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((text,i)=>'<td data-label="'+heads[i]+'">'+cell(text,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const theory=[
+  ['Ashuri 等（2026）关注记者对任务的控制程度和输入材料的性质。','本文揭示了人机分工与知识查证之间的双向关系。|分工影响记者获得的知识，查证结果也会反过来改变下一次分工。'],
+  ['Ekström 等（2021）讨论|知识主张与证成，Dierickx 等（2026）|关注生成内容的可验证性。','本文区分了 AI 提出的解释在调查中的价值与发表所需的依据。|即使事实准确、论述连贯，连接这些事实的推论仍须有证据支持。'],
+  ['徐敬宏等（2025）关注记者借助经验与专业规范维护职业边界的做法。','本文将判断权的主张与行使判断权的条件联系起来。|在受访记者看来，新闻知识权威既依赖个人的调查和解释能力，|也依赖采编组织内部的相互检验。']
+ ];
+ entry(section3+'　·　一、理论贡献','本文的理论贡献在于揭示分工、证成与专业自主的联系','79–80','c7contribution',
+  paired(['既有研究关注','本文推进'],theory),theory.map(r=>r.join('')),
+  '第七章第三节第一目。人机分工与查证的双向关系见第 79 页，线索与结论的不同依据见第 79–80 页，专业判断权的行使条件见第 80 页。',[11,26,22,9]);
+
+ const practice=[
+  ['常规稿件起草提速，|独立调查的价值更加突出。','编辑部可把补充采访、独立查证的投入计入工作量。|记者经查证后有充分理由撤题，调查投入也应计入。'],
+  ['即使事实准确，|也不足以证明解释成立。','审稿时，编辑应重点查验标题和导语中的核心判断，|核实从事实推出结论的依据。'],
+  ['AI 的建议可能提前影响|记者对信息的取舍。','带教编辑可让青年记者先独立选择新闻点，|说明取舍的理由，再与 AI 的建议比较。'],
+  ['独立判断有赖于行业积累|和稳定的信源关系。','编辑部应为持续跑线和独立求证留出时间，|让记者发展信源，检验不同解释。']
+ ];
+ entry(section3+'　·　二、实践启示','编辑部可以为记者的独立调查和判断创造条件','80–81','c7advice',
+  paired(['研究发现','编辑部建议'],practice),practice.map(r=>r.join('')),
+  '第七章第三节第二目。工作量评价见第 80 页，核心判断的审核见第 80–81 页，青年记者培养和持续跑线见第 81 页。四项建议的实际效果仍待检验。',[44]);
+
+ const limits=[
+  ['仅凭记者的回忆，难以完整还原采写过程。','经授权，可对照脱敏的对话、采访提纲和历次改稿。'],
+  ['访谈中的提问方式可能影响记者的回忆。','可先请记者自由讲述，再比较提示前后的叙述。'],
+  ['样本和访谈时间有限，难以区分技术使用、岗位考核与职业成长的影响。','可跟踪两个财报期，选取同一条线、年资相近的记者，比较不同 AI 使用习惯下的时间分配。'],
+  ['研究侧重记者的自我理解，尚未检验读者对记者知识权威的认可程度。','可追踪刊发后的质疑与更正，考察读者辨认来源和判断可信度的依据。']
+ ];
+ const comparisons='<table class="c7table"><thead><tr><th scope="col">研究局限</th><th scope="col">后续研究</th></tr></thead><tbody>'+limits.map(([a,b])=>'<tr><td data-label="研究局限">'+a+'</td><td data-label="后续研究">'+b+'</td></tr>').join('')+'</tbody></table>';
+ entry('第四节　研究局限与未来展望','访谈呈现了受访记者的经验，结论难以推及全行业','81–83','c7limits',
+  '<div class="c7tabwrap">'+comparisons+'</div>',limits.map(r=>r.join('')),'第七章第四节。回顾性材料见第 81–82 页，提问方式、招募范围与访谈时间见第 82 页，生产者视角及刊发后的研究见第 83 页。',[18]);
+
+ const close=[
+  '生成式人工智能可以让一种解释更快成形。',
+  '财经记者的专业价值，在于能够通过独立调查|发现原有解释未能涵盖的事实，说清这些事实|究竟意味着什么，并对最终向公众作出的判断负责。'
+ ];
+ const closeArt=svg('<g filter="url(#rough)">'+mov(hatch(0,0,236,303),52,48,-5)+mov(sheet(231,293)+rules(8,21,25,188,12),47,39,-5)+mov(sheet(229,288)+ink('M22 25H118M22 35H80',3.2)+rules(6,22,60,187,11)+rules(5,22,146,181,11)+rules(3,22,228,175,11)+rub('M19 118Q85 113 172 117M55 122Q90 119 134 121',2.2),93,54,7)+mov(lens,176,170,-38,.92)+mov(leaf,51,233,-14,.93)+mov(pen,383,127,18,1.03)+rub('M48 370Q149 362 338 367M116 374Q188 369 294 373',1.9)+'</g>','0 0 415 400');
+ entry('全文结语','财经记者的专业价值在于独立调查、解释事实与承担判断责任','83','c7end',
+  '<div class="c7closing">'+close.map(a=>'<p>'+lines(a)+'</p>').join('')+'</div><div class="c7art" aria-hidden="true">'+closeArt+'</div>',close,
+  '第七章第四节最后一段。正文采用论文第 83 页末两句原文。');
+
+ const answers=[
+  ['人机分工的边界','仅凭任务名称，难以辨明|AI 对专业判断的影响。','记者限定材料、规定取舍标准、安排 AI 介入的时点，并根据协作结果调整分工。'],
+  ['解释的形成与证成','即使事实得到逐项核实，|推论的依据仍有待说明。','人机对话中的推测可以引出调查。记者要公开归因，还须比较其他解释，查明事实间的联系。'],
+  ['角色认知与知识权威','仅凭记者的责任承诺，|难以说明知识权威的来源。','受访记者认为，独立取材、说明判断依据、接受质疑并修正判断，共同支撑其知识权威。']
+ ];
+ const ending='生成式 AI 可以提出解释。财经记者要独立查明事实，说明依据，并为发表的判断负责。';
+ const matrix='<table class="c7table c7matrix"><thead><tr><th scope="col">研究问题 <i>RQ</i></th><th scope="col">文献缺口 <i>Gap</i></th><th scope="col">研究发现</th></tr></thead><tbody>'+answers.map(([topic,gap,result],i)=>'<tr><th scope="row"><button class="jumpRQ" data-first="'+(i+4)+'" title="回看第'+cn[i+4]+'章研究发现"><b>RQ'+(i+1)+'</b><span>'+topic+'</span></button></th><td data-label="文献缺口">'+lines(gap)+'</td><td data-label="研究发现">'+result+'</td></tr>').join('')+'</tbody></table>';
+ entry('全文总结　研究问题与文献回应','分工、查证与责任在同一次采写中相互影响','24、75–76、79–80','c7summary',
+  '<div class="c7tabwrap">'+matrix+'</div><p class="c7last">'+ending+'</p>',[...answers.map(r=>r[1]+r[2]),ending],
+  '研究问题原文见第 24 页，文献缺口见第 18、21、23 页。三章小结见第 46、59、74 页，主要结论和理论贡献见第 75–76、79–80 页。',[11,26,22,9]);
+}
 
 const $=id=>document.getElementById(id);
 function texture(){
@@ -3086,7 +3264,7 @@ function drawQuestion(){
  el.setAttribute('aria-label','第 '+(centralIndex+1)+' 页，核心认识论问题，生成式人工智能介入后，新闻知识'+centralTerms.slice(0,beat).map(x=>x+'？').join(''));
 }
 function speakingText(s){
- if(s.kind==='theoryBridge'||[4,5,6].includes(s.c))return esc(s.speech).replaceAll('\n\n','<br><br>');
+ if(s.kind==='theoryBridge'||[4,5,6,7].includes(s.c))return esc(s.speech).replaceAll('\n\n','<br><br>');
  if(!inCentral())return esc(s.speech);
  return centralSpeech.map((piece,n)=>n===beat?'<strong style="color:#ae251f">'+esc(piece)+'</strong>':esc(piece)).join('');
 }
@@ -3187,7 +3365,7 @@ function show(n,stage=0){
  }
  try{if(location.hash||idx!==0)history.replaceState(null,'','#'+(idx+1)+(stageLimit(idx)&&beat?'-'+(beat+1):''))}catch{}
  if(pop.open&&layer==='notes')renderPanel('notes');
- if(pop.open&&layer==='refs'){if(inDivision()||[4,5,6].includes(slides[idx].c))renderPanel('refs');else pop.close()}
+ if(pop.open&&layer==='refs'){if(inDivision()||[4,5,6,7].includes(slides[idx].c))renderPanel('refs');else pop.close()}
  updateSpeaker();
 }
 const tocLine=(v,i)=>'<button class="toc'+(v.kind==='opener'?' chapterToc':'')+'" data-to="'+i+'" '+(idx===i?'aria-current="page"':'')+'><span>'+pad(i+1)+'</span><b>'+(v.kind==='opener'?'扉页　':'')+v.title+'</b><span>'+(v.c?'第 '+v.loc+' 页':v.loc)+'</span></button>';
@@ -3267,7 +3445,7 @@ function handleNavigation(e){
 }
 doc.addEventListener('click',e=>{
  const b=e.target.closest('button');
- if(!b&&([4,5,6].includes(slides[idx].c)||slides[idx].kind==='opener'||inCentral()||inEpistemology()||inDigital()||inFinance()||inDivision()||slides[idx].kind==='theoryBridge')&&!pop.open&&e.target.closest('.c4,.opener,.askPage,.nineView,.tenView,.finFocus,.divide,.theoryBridge')&&!e.target.closest('a')&&!window.getSelection()?.toString()){
+ if(!b&&([4,5,6,7].includes(slides[idx].c)||slides[idx].kind==='opener'||inCentral()||inEpistemology()||inDigital()||inFinance()||inDivision()||slides[idx].kind==='theoryBridge')&&!pop.open&&e.target.closest('.c4,.c7:not(.c7summary),.opener,.askPage,.nineView,.tenView,.finFocus,.divide,.theoryBridge')&&!e.target.closest('a')&&!window.getSelection()?.toString()){
   advance(1);return
  }
  if(!b){if(e.target===pop){const r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}return}
@@ -3293,7 +3471,7 @@ doc.addEventListener('keydown',e=>{
  const key=e.key.toLowerCase();
  if(['m','n','r'].includes(key)){e.preventDefault();openPanel(({m:'toc',n:'notes',r:'refs'})[key]);return}
  if(key==='s'){e.preventDefault();speak();return}
- if(pop.open&&layer!=='notes'&&!(layer==='refs'&&(inDivision()||[4,5,6].includes(slides[idx].c))))return;
+ if(pop.open&&layer!=='notes'&&!(layer==='refs'&&(inDivision()||[4,5,6,7].includes(slides[idx].c))))return;
  if(key==='f'&&!pop.open){e.preventDefault();full();return}
  handleNavigation(e)
 });
