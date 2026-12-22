@@ -1260,7 +1260,7 @@ blockquote cite{font-size:15px}
 @media screen and (max-aspect-ratio:6/5){
  #route strong em{display:inline;margin-left:12px;font-size:13px}
 }
-/* 研究资料。环形图按人计，柱子按访谈场次计。 */
+/* 研究资料。环形图按人计，每根柱子代表一份研究资料。 */
 #slides .statsPage{padding-bottom:105px}
 .statsPage h2{margin-top:19px}
 .rsOverview{flex:1;display:grid;grid-template-columns:495px minmax(0,1fr);gap:68px;align-items:center}
@@ -1286,24 +1286,29 @@ blockquote cite{font-size:15px}
 .rsRing li i{width:16px;height:16px;display:block;border-radius:50%;flex:none}
 .rsRing li b{font:700 24px/1.2 Georgia,var(--song);margin-left:auto}
 .rsBars{display:flex;align-items:stretch;padding:8px 0 34px}
-.rsNine{width:50%;display:flex;position:relative;border-bottom:1.5px solid var(--sec)}
+.rsNine{flex:var(--records);display:flex;position:relative;border-bottom:1.5px solid var(--sec)}
 .rsNine:after,.rsNine:before{content:"";position:absolute;width:100%;border-top:1px dashed #a9abaa;bottom:33.333%;pointer-events:none}
 .rsNine:after{bottom:66.667%}
 .rsCol{display:flex;align-items:end;justify-content:center;padding:0;border-radius:0;position:relative;flex:1;min-width:0;z-index:1;color:var(--navy)}
 .rsInk{position:relative;width:57%;background:#183453;display:block;border-radius:2px 2px 0 0}
 .rsInk b,.rsID{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:0;white-space:nowrap}
 .rsInk b{bottom:calc(100% + 5px);font:600 19px/1.15 Georgia,var(--song);background:var(--paper);padding:0 2px}
-.rsEnd .rsInk,.rsCol:is(:hover,:focus-visible) .rsInk{background:var(--red)}
-.rsID{font:17px/1.4 Georgia,var(--song);color:var(--sec);top:calc(100% + 6px)}
-.rsEnd .rsInk b,.rsCol:is(:hover,:focus-visible) :is(.rsID,b){color:var(--red)}
-.rsCol:is(:hover,:focus-visible){background:#ae251f0c}
+.rsEnd .rsInk{background:var(--red)}
+.rsCol:is(:hover,:focus-visible) .rsInk{outline:1px solid var(--navy);outline-offset:2px}
+.rsID{font:16px/1.4 Georgia,var(--song);color:var(--sec);top:calc(100% + 6px)}
+.rsEnd .rsInk b{color:var(--red)}
+.rsCol:is(:hover,:focus-visible) .rsID{font-weight:700;text-decoration:underline}
+.rsCol:is(:hover,:focus-visible){background:#1834530c}
 .rsTotal{border-top:1.5px solid var(--red);padding-top:17px}
 .rsTotal>div{justify-content:flex-start;gap:0;font:600 27px/1.45 var(--song);letter-spacing:.025em}
 .rsTotal strong{font-weight:800;letter-spacing:.055em}
 .rsTotal span{border-left:1px solid #a4a6a4;padding-left:45px;margin-left:45px;line-height:1.1}
 .rsTotal p{font:21px/1.5 var(--song);color:var(--sec);letter-spacing:.015em;margin-top:9px}
-.rsMore{font:600 1em Georgia,var(--song);color:var(--navy);padding:0}
-.rsMore:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
+.rsCol.rsEnd .rsID{color:var(--red);font-weight:700}
+.rsHead .rsKey{display:flex;gap:1em;align-items:center;font-size:20px}
+.rsKey i{width:.68em;height:.68em;background:#183453;display:inline-block;margin-right:.35em}
+.rsKey span+span i{background:var(--red)}
+@media screen and (max-aspect-ratio:6/5){.rsHead .rsKey{font-size:clamp(14px,3.3vw,19px)}}
 @media screen and (max-aspect-ratio:6/5){
  #slides .statsPage{padding-bottom:calc(102px + env(safe-area-inset-bottom))}
  .rsOverview{display:block;margin-top:27px}
@@ -1333,9 +1338,10 @@ blockquote cite{font-size:15px}
 }
 @media screen and (max-aspect-ratio:6/5) and (max-width:675px){
  .rsBars{height:auto;display:grid;grid-template-columns:1fr;gap:44px;padding:8px 0 26px}
- .rsNine{width:100%;height:137px}
+ .rsNine{width:100%;height:137px;justify-content:flex-start}
+ .rsCol{flex:0 0 10%}
  .rsInk b{font-size:15px}
- .rsID{font-size:clamp(12px,3.4vw,16px)}
+ .rsID{font-size:clamp(11px,3vw,16px)}
 }
 /* 第四章研究发现 · 第二版 */
 #slides .page.c4{padding-bottom:103px;cursor:pointer}
@@ -2678,16 +2684,20 @@ legacy.forEach((v,i)=>{
 });
 
 addChapter(3);
+// 表 3.1 的逐份时长按分钟取整。正文第 27 页的总时长依据全部原始记录。
+const studySize={count:people.length,hours:17,minutes:44,characters:'25.22'};
+const studyStats=(digits=n=>n)=>[studySize.count+' 份研究资料','总时长约 '+digits(studySize.hours)+' 小时 '+digits(studySize.minutes)+' 分钟','整理后约 '+digits(studySize.characters)+' 万汉字'];
+const sampleSentence='本研究共纳入 '+studyStats().join('，')+'。';
 add(3,'第一节　研究对象与样本选取','哪些采编经历纳入了研究？','25–27',
 three([
 ['people','从财经报道任务界定研究对象','关注记者如何搜集材料、解释经济事件。科技、消费等跨领域报道若涉及企业经营与市场竞争，也纳入考察。'],
 ['doc','结合目的性抽样与滚雪球抽样','先通过行业联系寻找参与者，再请部分受访者转介。每位参与者都需能结合具体报道说明采编任务和接触生成式AI的经历。'],
 ['graph','保留有助于比较的差异','兼顾不同媒体、报道领域和职业阶段。尝试后减少使用、在某些环节主动限制生成式AI参与的经历，同样纳入分析。']],
-'<b>比较思路</b>把相近的采编任务放在一起，考察记者为何作出不同的分工和查证选择。'),
-'第三章说明我怎样研究这些问题。我把研究对象确定为生成式人工智能介入下财经记者的知识生产实践。选择受访者时，我先看他们实际做过哪些报道，再看能否讲清楚接触生成式AI前后作出的决定。例如，初入行的实习记者和兼有审核职责的资深记者，面对同一份公告，可能以不同的方式判断哪些信息值得查。这些差异为后面的比较提供了材料。',[26,43,38],'','第三章第一节。新闻知识生产的理论依据见 Ekström 等（2021），抽样方法见 Robinson（2014）与 Noy（2008）。');
+'<b>资料规模</b>'+sampleSentence),
+'我以财经记者在具体报道中使用生成式人工智能的经历为依据，结合目的性抽样与滚雪球抽样选择研究参与者。样本覆盖不同媒体、报道领域和职业阶段，也包括尝试后减少使用或主动限制 AI 参与的记者。这样，我可以把相近的采编任务放在一起，比较记者在分工和查证上的不同选择。'+sampleSentence,[26,43,38],'','第三章第一节。资料总量见论文第 27 页。新闻知识生产的理论依据见 Ekström 等（2021），抽样方法见 Robinson（2014）与 Noy（2008）。','从采编经历讲到抽样与比较，最后读出全部资料的份数和总时长。');
 // 表 3.1 的编号、年限和时长与后两页共用。分组用于展示，逐场时长按表取整，合计按原始记录统计。
 {
- const interviews=people.filter(([id])=>id!=='A19');
+ const [total,duration,chars]=studyStats(n=>'<b>'+n+'</b>');
  const months=([,,,,duration])=>12*Number(duration.match(/(\d+)年/)?.[1]||0)+Number(duration.match(/(\d+)个月/)?.[1]||0);
  const groups=[
   ['不足 1 年','#ad302a',people.filter(row=>months(row)<12)],
@@ -2705,23 +2715,22 @@ three([
  }).join('');
  const circle='<div class="rsDial">'+svg(arcs,'0 0 240 240')+'<div><strong>'+count+'</strong><span>位参与者</span></div></div>';
  const legend=groups.map(([label,colour,rows])=>'<li><i style="background:'+colour+'"></i><span>'+label+'</span><b>'+rows.length+' 人</b></li>').join('');
- const allTimes=interviews.map(row=>Number(row[5]));
+ const allTimes=people.map(row=>Number(row[5]));
  const lo=Math.min(...allTimes),hi=Math.max(...allTimes);
- const columns=interviews.map(([id,media,role,field,years,value])=>{
-  const extreme=+value===lo||+value===hi;
-  return '<button type="button" data-code="'+id+'" class="rsCol'+(extreme?' rsEnd':'')+'" aria-label="查看 '+id+' 的材料，访谈约 '+value+' 分钟" title="'+id+'　'+field+'　约 '+value+' 分钟"><span class="rsInk" style="height:'+(Number(value)/90*100)+'%"><b>'+value+'</b></span><span class="rsID">'+id+'</span></button>';
+ const columns=people.map(([id,media,role,field,years,value])=>{
+  const isTalk=id==='A19',type=isTalk?'专题分享与互动问答':'半结构化访谈';
+  return '<button type="button" data-code="'+id+'" class="rsCol'+(isTalk?' rsEnd':'')+'" aria-label="查看 '+id+' 的材料，'+type+'，约 '+value+' 分钟" title="'+id+'　'+type+'　'+field+'　约 '+value+' 分钟"><span class="rsInk" style="height:'+(Number(value)/90*100)+'%"><b>'+value+'</b></span><span class="rsID">'+id+'</span></button>';
  });
- const chart='<div class="rsBars" role="group" aria-label="A01 至 A18 的访谈时长，单位为分钟">'+[0,9].map(i=>'<div class="rsNine">'+columns.slice(i,i+9).join('')+'</div>').join('')+'</div>';
- const more='<button type="button" class="rsMore" data-code="A19" title="查看 A19 的材料">A19</button>';
+ const chart='<div class="rsBars" role="group" aria-label="A01 至 A19 各份研究资料的时长，单位为分钟">'+[columns.slice(0,10),columns.slice(10)].map(items=>'<div class="rsNine" style="--records:'+items.length+'">'+items.join('')+'</div>').join('')+'</div>';
  const layout='<div class="rsOverview">'+
   '<div class="rsExperience"><h3>'+svg(ico.people)+'参与者的从业年限</h3><div class="rsRing">'+circle+'<ul>'+legend+'</ul></div><p class="rsSub">从业时间最短 2 个月，最长 23 年</p></div>'+
-  '<div class="rsInterviews"><div class="rsHead"><h3>'+svg(ico.clock)+'18 场半结构化访谈</h3><span>共约 <b>16</b> 小时 <b>25</b> 分钟</span></div>'+chart+'<p class="rsSub"><span>2026 年 12 月 7 日至 15 日</span><span>单场约 '+lo+'–'+hi+' 分钟</span></p></div>'+
+  '<div class="rsInterviews"><div class="rsHead"><h3>'+svg(ico.clock)+'资料时长（分钟）</h3><span class="rsKey"><span><i></i>半结构化访谈</span><span><i></i>专题分享与互动问答</span></span></div>'+chart+'<p class="rsSub"><span>每份约 '+lo+'–'+hi+' 分钟</span><span>总时长按原始记录计算</span></p></div>'+
  '</div>'+
- '<div class="rsTotal"><div><strong>19 份研究资料</strong><span>总时长约 <b>17</b> 小时 <b>44</b> 分钟</span><span>整理后约 <b>25.22</b> 万汉字</span></div>'+
- '<p>除 18 场访谈外，另收录 1 份科技新闻生产专题分享与互动问答（'+more+'，约 79 分钟）。</p></div>';
+ '<div class="rsTotal"><div><strong>'+total+'</strong><span>'+duration+'</span><span>'+chars+'</span></div>'+
+ '<p>资料包括 18 场半结构化访谈（A01–A18）和 1 场科技新闻生产专题分享与互动问答（A19）。</p></div>';
  add(3,'第二节　资料收集与整理','研究参与者与资料构成','27–31',layout,
- '请各位老师看论文第 28 页的表 3.1。参与研究的 19 人中，有刚入行两个月的记者，也有从业 23 年、兼顾采写与审稿的主编。这让我可以比较，面对同一份财报，不同经验的记者会把哪些判断交给生成式AI。右边每根柱子代表一场半结构化访谈。18 场访谈累计约 16 小时 25 分钟。此外，我还纳入了一份关于科技新闻生产的专题分享与互动问答。两类资料共约 17 小时 44 分钟，整理后约 25.22 万汉字。接下来，请大家看这些参与者各自负责哪些报道。',
- [],'statsPage','论文第 27 页列出资料总量，第 28 页表 3.1 列出从业年限和取整后的时长，第 30–31 页说明访谈及资料整理，第 65 页引用 A19 互动问答。年限分组据表 3.1 汇总，仅用于展示。访谈合计按 A01 至 A18 原始时长计算，全部资料时长另含 A19。','环形图每一格代表一人。红色柱标出最短和最长的两场访谈。点柱子或 A19 可查看对应材料。');
+ '请各位老师看论文第 28 页的表 3.1。19 位研究参与者的从业时间从 2 个月到 23 年不等。右图每根柱子代表一份研究资料。蓝色的 18 根柱子对应 2026 年 12 月 7 日至 15 日开展的半结构化访谈，最后一根红色柱子对应一场科技新闻生产专题分享与互动问答。'+studyStats().join('，')+'。',
+ [],'statsPage','论文第 27 页列出资料总量，第 28 页表 3.1 列出从业年限和取整后的时长，第 30–31 页说明访谈及资料整理，第 65 页引用 A19 互动问答。年限分组据表 3.1 汇总，仅用于展示。总时长按 A01 至 A19 全部原始记录计算。','环形图每一格代表一位参与者。蓝色柱为半结构化访谈，红色柱为专题分享与互动问答。点击任一柱子可查看对应材料。');
 }
 for(const [first,last] of [[0,10],[10,19]]){
  const sub=people.slice(first,last);
