@@ -1397,6 +1397,11 @@ blockquote cite{font-size:15px}
 .c4[data-p="29"][data-sc="3"] .c4scope>section+section{margin-top:14px;padding-top:13px}
 .c4[data-p="29"][data-sc="3"] .c4subject{margin-bottom:8px}
 .c4[data-p="29"][data-sc="3"] .c4main p{font-size:24px}
+@media (min-aspect-ratio:6/5),print{
+ .c4[data-p="29"][data-sc="3"] .c4scope>section+section{margin-top:9px;padding-top:8px}
+ .c4[data-p="29"][data-sc="3"] .c4subject{margin-bottom:5px}
+ .c4[data-p="29"][data-sc="3"] .c4bottom{font-size:25px;line-height:1.46;letter-spacing:.008em;padding-top:12px}
+}
 .c4flowline{margin-top:38px}
 .c4flowline>section{flex:1}
 .c4flowline b{display:block;margin:9px 0 6px}
@@ -2505,6 +2510,7 @@ function scopeView(i){
  '<div class="c4variance"><div><b>报道重点已经明确</b><p>记者更容易委托 AI 起草全文。</p></div><div><b>报道仍在调查中</b><p>记者可委托 AI 整理材料，自己组织全文。</p></div></div>'];
  return '<div class="c4scope">'+levels.slice(0,i+1).map((row,n)=>'<section class="'+(n===i?'c4new':'c4past')+'">'+subject(0,n)+row+'</section>').join('')+'</div>';
 }
+const divisionFinding='研究发现，财经记者将写作任务交给 AI，并不意味着同时交出了专业判断权。反过来，即使 AI 只承担少量工作，也可能通过筛选信息、推荐信源和提出报道角度，影响记者的认识和判断。';
 group(sections[0],'AI 参与采编全流程，对专业判断的影响因任务而异','34–37、46',[
 stage('任务委托','34–35',scopeView(0),finding('参与范围','从选题策划到稿件审核，五个采编环节中都有记者将部分任务交给 AI。'),
  '第一节考察生成式人工智能的参与方式。汇总受访记者的实践可以看到，选题策划、采访准备、资料处理、稿件生产和稿件审核这五个环节都有 AI 参与。这个结果说明了使用的广度。要了解 AI 对记者判断的影响，还需要看它在动笔之前参与的工作。',
@@ -2512,8 +2518,8 @@ stage('任务委托','34–35',scopeView(0),finding('参与范围','从选题策
 stage('线索与角度','35–36',scopeView(1),finding('判断介入','即使最终由记者决定，AI 也可能已经改变了记者眼前的选项。'),
  '在动笔之前，AI 已经可以参与线索筛选、信源选择和报道角度的提出。它筛选的信息影响记者先看到什么，推荐的信源影响记者有机会听到谁的说法，提出的角度还可能改变调查方向。即使最终由记者决定，备选范围也可能已经发生变化。',
  '依次说明信息、信源和调查方向受到的影响。','论文第 35–36 页，第一节第二目新闻线索的筛选与报道角度的提出。'),
-stage('任务差异','36–37、46',scopeView(2),finding('分工差异','AI 承担的文字工作量与它对专业判断的影响并不成正比。'),
- '这种影响还因报道任务而异。动笔前重点越明确，记者越容易交出整篇稿件的起草工作。报道还在调查中，记者往往自己组织全文，同时让 AI 帮忙整理材料。即使只做整理，AI 也可能影响哪些信息先回到记者眼前。由此可见，任务的委托与专业判断的分配并不同步。第二节进一步分析这种分工差异的依据。',
+stage('任务差异','36–37、46',scopeView(2),finding('分工差异',divisionFinding.replace('。反过来','。<br class="c4wrap">反过来').replace('筛选信息、','筛选信息、<br class="c4wrap">')),
+ '报道重点已经明确时，记者更容易把整篇稿件交给 AI 起草。如果调查仍在进行，记者往往让 AI 整理材料，自己组织全文。'+divisionFinding+'第二节讨论记者划定 AI 参与范围的依据。',
  '对照两种任务，落到任务委托和判断分配的关系。','论文第 36–37 页不同报道任务中的分工差异，第 46 页本章小结。')
 ]);
 const connection=diagram(path('M9 14Q59 10 102 14M89 4L104 14L89 24',2.5),'0 0 111 28','c4link');
