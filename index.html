@@ -3117,7 +3117,7 @@ $('closer').innerHTML=button('close',false);
 $('present').title='另开演讲者窗口，适合扩展屏幕（S）';
 $('notes').title='显示本页讲稿（N）';
 $('toc').title='查看或跳转到任意一页（M）';
-document.title='七章完整版（'+slides.length+' 页）｜'+document.title;
+// 七章完整版沿用文档标题，页数仅在演示界面显示。
 $('slides').innerHTML=slides.map((s,i)=>{
  if(s.kind==='opener'){
   return '<section class="page opener'+(s.title.length>=7?' opLong':'')+'" data-chapter="'+s.c+'" data-folio="'+folio(i)+'" aria-label="第'+(i+1)+'页 '+chapterName(s.c)+' '+s.title+'"><img class="sufeEmblem" src="'+sufeEmblem+'" alt="上海财经大学校徽" width="404" height="395" draggable="false">'+locHTML(s.loc)+s.html+'</section>';
